@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bella Pizza — Commande en ligne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="header">
+    <a class="brand" href="#top"><span>Bella</span> Pizza</a>
+    <nav class="nav">
+      <a href="#carte">Carte</a>
+      <a href="#pizza-mois">Pizza du mois</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <a class="call" href="tel:0561000000">05 61 00 00 00</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">Pizza artisanale · sur place · à emporter</p>
+        <h1>Bella Pizza</h1>
+        <p class="hero-subtitle">L’Italie dans chaque bouchée, avec une pâte maison, des ingrédients frais et une cuisson dorée à la perfection.</p>
+        <div class="hero-actions">
+          <a href="#carte" class="btn primary">Commander maintenant</a>
+          <a href="#pizza-mois" class="btn secondary">Découvrir la spéciale</a>
+        </div>
+      </div>
+      <div class="status-card reveal delay">
+        <strong>Ouvert ce soir</strong>
+        <span>Livraison & retrait · 18h00 - 22h30</span>
+      </div>
+    </section>
+
+    <section class="trust-strip reveal">
+      <div><strong>30 min</strong><span>Temps moyen</span></div>
+      <div><strong>Maison</strong><span>Pâte préparée chaque jour</span></div>
+      <div><strong>4,9/5</strong><span>Note Google</span></div>
+      <div><strong>Local</strong><span>Produits sélectionnés</span></div>
+    </section>
+
+    <section class="section featured" id="pizza-mois">
+      <div class="feature-copy reveal">
+        <span class="tag">Pizza du mois</span>
+        <h2>La Truffata</h2>
+        <p>Base crème, mozzarella fior di latte, champignons, copeaux de parmesan, roquette et huile de truffe. Une création généreuse, élégante et ultra gourmande.</p>
+        <button class="btn primary add-special">Ajouter au panier · 16,90 €</button>
+      </div>
+      <div class="feature-visual reveal delay">
+        <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1200&q=85" alt="Pizza artisanale Bella Pizza">
+      </div>
+    </section>
+
+    <section class="section menu-section" id="carte">
+      <div class="section-heading reveal">
+        <span class="tag">Commande rapide</span>
+        <h2>Choisissez votre envie</h2>
+        <p>Filtrez la carte, personnalisez vos pizzas et ajoutez vos produits au panier.</p>
+      </div>
+
+      <div class="category-tabs reveal">
+        <button class="tab active" data-category="all">Tout</button>
+        <button class="tab" data-category="pizza">🍕 Pizzas</button>
+        <button class="tab" data-category="menu">🔥 Menus</button>
+        <button class="tab" data-category="dessert">🍰 Desserts</button>
+        <button class="tab" data-category="drink">🥤 Boissons</button>
+      </div>
+
+      <div class="menu-layout">
+        <aside class="filters reveal">
+          <h3>Filtres</h3>
+          <label><input type="checkbox" value="tomate"> Base tomate</label>
+          <label><input type="checkbox" value="creme"> Base crème</label>
+          <label><input type="checkbox" value="vege"> Végétarien</label>
+          <label><input type="checkbox" value="spicy"> Épicé</label>
+          <label><input type="checkbox" value="best"> Best seller</label>
+          <button class="reset-filters">Réinitialiser</button>
+        </aside>
+
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <section class="review-line reveal">
+      <div>
+        <span>★★★★★</span>
+        <h2>Vous avez apprécié votre commande ?</h2>
+        <p>Votre avis aide Bella Pizza à faire découvrir ses recettes aux gourmands de la région.</p>
+      </div>
+      <a href="#" class="btn secondary">Laisser un avis Google</a>
+    </section>
+
+    <section class="section info-grid" id="infos">
+      <div class="info-card reveal">
+        <h3>Horaires</h3>
+        <p>Lundi - Dimanche<br><strong>18h00 - 22h30</strong></p>
+      </div>
+      <div class="info-card reveal delay">
+        <h3>Adresse</h3>
+        <p>24 Rue de la République<br><strong>31000 Toulouse</strong></p>
+      </div>
+      <div class="info-card reveal delay-2">
+        <h3>Commande</h3>
+        <p>À emporter ou livraison proche secteur.<br><strong>05 61 00 00 00</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <button class="cart-float" id="openCart">🛒 Panier · <span id="cartCount">0</span> · <span id="cartTotal">0,00 €</span></button>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+      <h2>Votre panier</h2>
+      <button id="closeCart">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div><span>Total</span><strong id="panelTotal">0,00 €</strong></div>
+      <button class="btn primary full">Commander</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <footer class="footer">
+    <strong>Bella Pizza</strong>
+    <p>Pizzeria artisanale · Site démonstration premium</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
